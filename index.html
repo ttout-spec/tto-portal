@@ -83,6 +83,9 @@ h3{font-size:18px;margin:0 0 6px;font-weight:600;line-height:1.45;color:var(--te
 :root[data-theme=dark] .sec>h2 .pl{color:#cfe5e0}
 .sec>.lead{margin-bottom:14px}
 .helper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.helper.one{grid-template-columns:minmax(0,1fr);max-width:760px}
+.prompt{display:flex;gap:10px;align-items:flex-start;background:light-dark(#fdecea,#3a1f1c);color:light-dark(#b3261e,#f2b8b5);border-inline-start:4px solid light-dark(#b3261e,#f2b8b5);border-radius:12px;padding:12px 16px;margin:0 0 14px;font-weight:600;font-size:15.5px;line-height:1.7}
+.prompt svg{flex:none;margin-top:3px}
 .q{background:var(--card);border-radius:14px;padding:16px 18px;border-inline-start:3px solid var(--teal)}
 .q .qs{font-weight:500;margin-bottom:10px}
 .ans{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
@@ -237,10 +240,10 @@ let ans;
 if(res===null)ans=`<small>النتيجة</small><h3>أجب عن الأسئلة</h3><p>ثلاثة أسئلة قصيرة تبيّن المسار المتوقع لطلبك قبل عرضه على اللجنة الدائمة.</p>`;
 else if(res===0)ans=`<small>المسار المتوقع</small><h3>المسار الأول أو الثاني</h3><p>يُعرض طلبك على اللجنة الدائمة لدراسة الجدوى وتقرير الأهلية؛ فإن وافقت على تحمّل الرسوم عومل وفق المسار الأول، وإلا عُرض عليك تحمّلها وفق المسار الثاني.</p><div class="row"><a class="btn pri" href="#track-1">المسار الأول</a><a class="btn ghost" href="#track-2">المسار الثاني</a></div>`;
 else ans=`<small>المسار المتوقع</small><h3>المسار ${ORD[res-1]}: ${E(META[res].short)}</h3><p>يُعرض طلبك على اللجنة الدائمة، ويُتوقع أن يُعامَل وفق هذا المسار. دور اللجنة فيه: ${E(META[res].cm)}.</p><a class="btn pri" href="#track-${res}">افتح ملف المسار</a>`;
-return `<div><h2>أي مسار يناسب طلبي؟</h2><p class="lead">إرشاد مبدئي؛ فكل طلب يُعرض على اللجنة الدائمة، وهي التي تحدد مساره.</p>${qs}${qa.length?'<button class="btn soft" data-reset="1">ابدأ من جديد</button>':''}</div><div class="ans" aria-live="polite">${ans}</div>`;};
+const done=res!==null;return `<div class="helper${done?'':' one'}"><div><h2>أي مسار يناسب طلبي؟</h2><p class="lead">إرشاد مبدئي؛ فكل طلب يُعرض على اللجنة الدائمة، وهي التي تحدد مساره.</p>${done?'':'<div class="prompt" role="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>أجب عن الأسئلة التالية لمعرفة المسار المتوقع لطلبك قبل عرضه على اللجنة الدائمة.</div>'}${qs}${qa.length?'<button class="btn soft" data-reset="1">ابدأ من جديد</button>':''}</div>${done?`<div class="ans" id="ans" aria-live="polite">${ans}</div>`:''}</div>`;};
 const home=()=>`<section class="hero"><div class="wrap"><div><h1>منصة مسارات<span>حماية الملكية الفكرية</span></h1><div class="rule"></div><p>كل ما يخص رسوم البراءات في مكان واحد: شروط كل مسار، والبيانات المطلوبة، واتفاقية التنازل، ونموذج التفويض. وكل طلب يُعرض على اللجنة الدائمة لتحديد مساره.</p><div class="row" style="margin-bottom:26px"><a class="btn pri" href="#tracks">استعرض المسارات</a><a class="btn ghost" href="#governance">نص الحوكمة</a></div><div class="facts"><div><b>5</b>مسارات حماية</div><div><b>${G.gp.items.length}</b>حكماً عاماً</div><div><b>5</b>اتفاقيات تنازل</div><div><b>3</b>نماذج عدم الإفصاح</div></div></div><div>${flow()}</div></div></section>
 <section class="band paper"><div class="wrap"><div class="ttl"><h2>المسارات الخمسة للحماية</h2><p class="lead" style="margin-inline:auto">${E(G.tracks_intro)}</p><p class="lead" style="margin:-10px auto 0;color:var(--teal);font-weight:500">اضغط على أي مسار لتصفّح شروطه وبياناته واتفاقية التنازل ونموذج التفويض الخاصين به.</p></div><div class="files">${[1,2,3,4,5].map(fileCard).join('')}</div></div></section>
-<section class="band"><div class="wrap helper" id="helper">${helper()}</div></section>
+<section class="band"><div class="wrap" id="helper">${helper()}</div></section>
 <section class="band paper"><div class="wrap"><h2>أسئلة شائعة</h2><p class="lead">أبرز ما يسأل عنه المبتكرون.</p><div class="faqcols"><div>${[3,0,8].map(i=>qaItem(FAQ[i])).join('')}</div><div>${[16,19,24].map(i=>qaItem(FAQ[i])).join('')}</div></div><a class="btn ghost" href="#faq">جميع الأسئلة (${FAQ.length})</a></div></section>`;
 const tracks=()=>`<section class="thead"><div class="wrap"><div class="crumb"><a href="#home">الرئيسية</a> ‹ المسارات</div><h1>مسارات الحماية الخمسة</h1><p>${E(G.general[0])}</p></div></section><section class="band paper"><div class="wrap"><div class="files">${[1,2,3,4,5].map(fileCard).join('')}</div></div></section>`;
 const steps=its=>`<ol class="steps">${its.map(it=>`<li data-n="${E(it.n)}"><p>${E(it.t)}</p>${it.sub.length?`<ul class="sub">${it.sub.map(s=>`<li><b>${E(s.n)}.</b>${E(s.t)}</li>`).join('')}</ul>`:''}${(it.after||[]).map(a=>`<p>${E(a)}</p>`).join('')}</li>`).join('')}</ol>`;
@@ -299,7 +302,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-view],[dat
 if(t.dataset.cat){fc=t.dataset.cat;document.querySelectorAll('.cats button').forEach(x=>x.classList.toggle('on',x.dataset.cat===fc));document.getElementById('fb').innerHTML=faqBody();return}
 if(t.dataset.view){e.preventDefault();view(t.dataset.view)}
 else if(t.dataset.dl){e.preventDefault();download(t.dataset.dl,t.dataset.f)}
-else if(t.dataset.q){const j=+t.dataset.q;qa=qa.slice(0,j);qa[j]=t.dataset.v==='1';document.getElementById('helper').innerHTML=helper()}
+else if(t.dataset.q){const j=+t.dataset.q;qa=qa.slice(0,j);qa[j]=t.dataset.v==='1';document.getElementById('helper').innerHTML=helper();const an=document.getElementById('ans');if(an&&innerWidth<900)an.scrollIntoView({behavior:'smooth',block:'center'})}
 else if(t.dataset.reset){qa=[];document.getElementById('helper').innerHTML=helper()}
 else if(t.dataset.jump){e.preventDefault();document.getElementById(t.dataset.jump)?.scrollIntoView({behavior:'smooth'})}});
 let gt;document.addEventListener('input',e=>{if(e.target.id==='fs'){fq=e.target.value;clearTimeout(gt);gt=setTimeout(()=>{document.getElementById('fb').innerHTML=faqBody()},180);return}if(e.target.id==='gs'){gq=e.target.value;clearTimeout(gt);gt=setTimeout(()=>{document.getElementById('gb').innerHTML=govBody()},180)}});
