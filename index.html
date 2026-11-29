@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#4a8678">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مسارات الحماية">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <title>منصة مسارات حماية الملكية الفكرية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -291,6 +299,7 @@ const D=document.getElementById('dlg');if(D&&D.open)D.close();app.innerHTML=html
 window.addEventListener('hashchange',render);render();
 const toast=document.getElementById('toast');let tt;const say=s=>{toast.textContent=s;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3200)};
 const download=(k,f)=>{const d=DOCS[k],src=f==='docx'?d.docx:f==='full'?d.full:d.pdf;const a=document.createElement('a');a.href='files/'+src[0];a.download=src[1];document.body.appendChild(a);a.click();a.remove();say('جارٍ تنزيل الملف')};
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 const dlg=document.getElementById('dlg'),db=document.getElementById('db');
 const view=k=>{const d=DOCS[k],a=d.from||1;document.getElementById('dt').textContent=d.t;
 document.getElementById('da').innerHTML=`<button class="btn pri" data-dl="${k}" data-f="pdf">تنزيل PDF</button>${d.docx?`<button class="btn ghost" data-dl="${k}" data-f="docx">Word</button>`:''}`;
